@@ -1,0 +1,189 @@
+https://www.facebook.com/groups/231722280505373/permalink/2078542695823313/
+
+C:\Users\saman\AppData\Local\Python
+====================================
+https://github.com/vikas4cloud/python-mini-projects
+=====================================================
+Interview Questions & Answers - Python & AWS Automation
+1. What is Python and why is it popular?
+Python is a high-level, interpreted programming language that's easy to read and write
+Popular for automation, data analysis, and cloud operations due to its simplicity and extensive libraries
+2. What is the difference between scripting and programming?
+Scripting: Code is executed directly without compilation (e.g., Python, Shell)
+Programming: Code must be compiled and built before execution (e.g., Java, C++)
+3. What is Boto3?
+Boto3 is the AWS SDK (Software Development Kit) for Python
+It acts as middleware to interact with AWS services programmatically
+Used to automate AWS resource management like S3, EC2, IAM, etc.
+4. How do you install Boto3?
+Use pip command: pip install boto3
+Requires AWS CLI configured with proper credentials
+5. Name important Python modules used in automation:
+sys - System parameters and functions
+os - Operating system interactions
+subprocess - Execute system commands
+datetime - Date and time operations
+JSON - Handle JSON data
+random - Generate random numbers
+6. What are prerequisites for using Boto3?
+AWS CLI installed and configured
+Valid AWS credentials (Access Key and Secret Key)
+Appropriate IAM permissions for the resources you want to manage
+7. Give examples of AWS automation with Boto3:
+Upload files to S3 buckets
+Generate billing reports
+Create and manage IAM users
+Start/stop EC2 instances
+Automate resource provisioning
+
+
+Additional Interview Questions & Answers - Python & AWS
+8. How do you check your Python version?
+Command: python --version or python3 --version
+Current latest version: 3.14 (most companies use 3.7+)
+9. What is the difference between router and filter transformations in Informatica?
+Router: Routes data to multiple output groups based on conditions (multiple outputs)
+Filter: Filters data based on condition, passes only matching records (single output)
+10. How do you configure AWS CLI for Boto3?
+Run: aws configure
+Provide: Access Key ID, Secret Access Key, Default region, Output format
+11. What is pip in Python?
+Package installer for Python
+Used to install and manage Python libraries and dependencies
+Example: pip install boto3
+12. How would you upload a file to S3 using Boto3?
+Import boto3
+Create S3 client: s3 = boto3.client('s3')
+Use upload_file method with bucket name and file path
+13. What are IAM users and why automate their creation?
+IAM users are AWS identities with specific permissions
+Automation saves time when creating multiple users and ensures consistency
+14. How can you generate AWS billing reports programmatically?
+Use Boto3 with Cost Explorer API
+Retrieve cost and usage data for specified time periods
+Filter by service, region, or other dimensions
+15. What interview tips did Jagdish share?
+Speak confidently and elaborate your answers
+Show enthusiasm and interest
+Mention current package and expected hike during negotiation
+Regular practice and class attendance are crucial
+
+
+
+Scenario-Based Interview Questions & Answers - Python & AWS
+1. Scenario: Your company needs to upload 1000 files to S3 daily. How would you automate this?
+Write a Python script using Boto3
+Use a loop to iterate through files in a directory
+Implement error handling for failed uploads
+Schedule the script using cron job or AWS Lambda
+2. Scenario: You need to stop all EC2 instances every night to save costs. How would you do this?
+Create Python script with Boto3 to list and stop instances
+Filter instances by tags or region
+Schedule using Lambda with EventBridge trigger at specific time
+Send notification after completion
+3. Scenario: Your manager asks for last month's AWS bill breakdown by service. What's your approach?
+Use Boto3 with Cost Explorer API
+Set time range for last month
+Group costs by service
+Export results to CSV or send email report
+4. Scenario: You need to create 50 IAM users with similar permissions. How do you handle this efficiently?
+Create Python script with Boto3 IAM client
+Read user details from CSV file
+Loop through and create users programmatically
+Attach common policy to all users
+Generate and securely store credentials
+5. Scenario: A file upload to S3 fails midway. How do you handle this?
+Implement try-except blocks for error handling
+Use multipart upload for large files
+Add retry logic with exponential backoff
+Log errors for troubleshooting
+Send alert notification on failure
+6. Scenario: You need to backup database daily and store in S3 with 30-day retention. Your solution?
+Create backup script with timestamp in filename
+Upload to S3 using Boto3
+Configure S3 lifecycle policy to delete files older than 30 days
+Schedule script daily using cron or Lambda
+7. Scenario: How would you monitor if your automation script fails?
+Add logging using Python logging module
+Send SNS notifications on failure
+Use CloudWatch to monitor Lambda executions
+Implement email alerts for critical errors
+
+
+More Scenario-Based Interview Questions & Answers
+8. Scenario: You need to find all unattached EBS volumes to reduce costs. How would you identify them?
+Use Boto3 EC2 client to describe all volumes
+Filter volumes with status 'available' (not 'in-use')
+Generate report with volume IDs, size, and creation date
+Optionally delete or create snapshots before deletion
+9. Scenario: Your application needs different S3 access in dev, test, and prod environments. How do you manage this?
+Use environment variables for bucket names and credentials
+Create separate IAM roles for each environment
+Implement configuration files for environment-specific settings
+Use AWS profiles in credentials file
+10. Scenario: You need to copy files from one S3 bucket to another across different regions. Your approach?
+Use Boto3 S3 client with copy_object method
+List objects from source bucket
+Loop and copy to destination bucket in target region
+Enable versioning for data protection
+Verify successful transfer
+11. Scenario: How would you automatically tag all EC2 instances created by your team?
+Create Lambda function triggered by CloudWatch Events
+Detect EC2 instance creation events
+Use Boto3 to apply tags (team name, owner, project)
+Implement tagging policy enforcement
+12. Scenario: Your script needs to process data from multiple AWS accounts. How do you handle authentication?
+Use AWS STS (Security Token Service) to assume roles
+Configure cross-account IAM roles with trust relationships
+Switch between accounts using temporary credentials
+Store account IDs and role ARNs in configuration
+13. Scenario: You need to generate a report of all S3 buckets without encryption enabled. How?
+Use Boto3 to list all S3 buckets
+Check encryption configuration for each bucket
+Identify buckets without server-side encryption
+Generate CSV report with bucket names and recommendations
+14. Scenario: How would you handle API rate limiting when making multiple AWS API calls?
+Implement exponential backoff retry logic
+Add sleep/delay between API calls
+Use Boto3's built-in retry mechanism
+Catch throttling exceptions and retry
+Consider using batch operations where available
+
+
+Additional Scenario-Based Interview Questions & Answers
+15. Scenario: You need to automatically delete old log files from S3 that are older than 90 days. How would you implement this?
+Configure S3 Lifecycle Policy directly on the bucket
+Or use Python script with Boto3 to list objects and check creation date
+Filter objects older than 90 days
+Delete in batches to avoid rate limits
+Log deletion activity for audit purposes
+16. Scenario: Your team needs to be notified when an S3 bucket receives a new file. How do you set this up?
+Enable S3 event notifications on the bucket
+Configure SNS topic or Lambda trigger
+Use Boto3 to set up event notification programmatically
+Subscribe team email to SNS topic
+Test with sample file upload
+17. Scenario: You need to migrate 10TB of data from on-premise to S3. What's your strategy?
+Use AWS DataSync or AWS Snow family for large transfers
+For scripting: implement multipart upload with Boto3
+Upload in parallel threads for faster transfer
+Monitor progress and handle network interruptions
+Verify data integrity after transfer
+18. Scenario: How would you automatically start EC2 instances during business hours and stop them after hours?
+Create two Lambda functions (start and stop)
+Use EventBridge rules with cron expressions
+Tag instances to identify which ones to manage
+Use Boto3 to filter and control instances by tags
+Send notification summary to team
+19. Scenario: You need to find all publicly accessible S3 buckets in your account. How?
+Use Boto3 to list all buckets
+Check bucket ACL and bucket policy for each
+Identify buckets with public read/write permissions
+Generate security report with findings
+Recommend remediation steps
+20. Scenario: Your automation script runs fine locally but fails in Lambda. How do you troubleshoot?
+Check CloudWatch Logs for error messages
+Verify IAM role has necessary permissions
+Check timeout and memory settings
+Ensure all dependencies are included in deployment package
+Test with smaller dataset first.
